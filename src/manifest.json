@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-27T10:45:39.204Z",
+  "generatedAt": "2026-12-02T08:41:34.700Z",
   "apiBase": "https://viraloutliers.com",
   "envVar": "VIRAL_OUTLIERS_API_KEY",
   "commands": [
@@ -24,7 +24,7 @@
           "type": "string",
           "inPath": false,
           "required": false,
-          "description": "Keyword search over captions/titles/handles."
+          "description": "Keyword search over captions/titles/handles. Several words: posts with the exact phrase come first, then posts with every word in any order (or written together as a hashtag) but not the phrase, each part in the chosen sort; on such a search every post says which in matchTier (\"phrase\" or \"words\"). Words match from their start, words of 3 letters or fewer as whole words."
         },
         {
           "name": "platforms",
@@ -160,7 +160,7 @@
           "type": "number",
           "inPath": false,
           "required": false,
-          "description": "Results per page, 1 to 100 (default 25). Billed per 25 posts returned: 25 costs 1 credit, 100 costs 4."
+          "description": "Results per page, 1 to 100 (default 25). Billed per 25 posts returned: 25 costs 1 credit, 100 costs 4. Many MCP clients cut a tool answer at about 40,000 characters; posts with long captions can pass that at 25 per page, so page through smaller pages (10 to 15) there."
         }
       ]
     },
@@ -184,7 +184,7 @@
           "type": "string",
           "inPath": false,
           "required": false,
-          "description": "Handle or name fragment."
+          "description": "Handle or name fragment, or topic words: profiles whose handle matches come first, then profiles whose bio has every word."
         },
         {
           "name": "platforms",
@@ -216,7 +216,7 @@
           "type": "number",
           "inPath": false,
           "required": false,
-          "description": "Results per page, 1 to 100 (default 25). Billed per 25 profiles returned: 25 costs 1 credit, 100 costs 4."
+          "description": "Results per page, 1 to 100 (default 25). Billed per 25 profiles returned: 25 costs 1 credit, 100 costs 4. Many MCP clients cut a tool answer at about 40,000 characters; profiles with long bios and full stats can pass that at 25 per page, so page through smaller pages (10 to 15) there."
         }
       ]
     },
@@ -415,6 +415,45 @@
       "params": []
     },
     {
+      "name": "get-credit-history",
+      "key": "get_credit_history",
+      "title": "Credit History",
+      "summary": "Every charge, refund, credit pack, plan allowance and expiry on your account, newest first, with each refund linked to the charge it paid back. Free.",
+      "description": "Returns the account's credit ledger, newest first, one entry per movement: charges (with the skill, and for a profile crawl the profile), refunds, plan credits, credit packs, automatic top-ups, credits added by us, and expiries. Every entry has a plain-words description and a signed credits amount. A charge says how much of it was refunded (refundedCredits, keptCredits, refundIds); a refund names the charge it paid back (refundOf), so a failed job and its refund read as one story. Additions carry expiresAt. Pages of up to 200 (limit, default 50); pass nextCursor back as cursor for older entries. type narrows it to charge, refund, added or expiry. Free to call.",
+      "method": "GET",
+      "path": "/api/v1/credits/history",
+      "cost": 0,
+      "isAsync": false,
+      "requiresAuth": true,
+      "readOnly": true,
+      "params": [
+        {
+          "name": "limit",
+          "flag": "limit",
+          "type": "number",
+          "inPath": false,
+          "required": false,
+          "description": "Entries per page, 1 to 200 (default 50)."
+        },
+        {
+          "name": "cursor",
+          "flag": "cursor",
+          "type": "string",
+          "inPath": false,
+          "required": false,
+          "description": "nextCursor from the previous page, for older entries."
+        },
+        {
+          "name": "type",
+          "flag": "type",
+          "type": "string",
+          "inPath": false,
+          "required": false,
+          "description": "Only one kind: charge, refund, added (plan credits, packs, top-ups, credits from us) or expiry."
+        }
+      ]
+    },
+    {
       "name": "get-pricing",
       "key": "get_pricing",
       "title": "Get API Pricing",
@@ -478,7 +517,7 @@
           "type": "string",
           "inPath": false,
           "required": false,
-          "description": "Niche keyword over captions/titles/handles."
+          "description": "Niche keyword over captions/titles/handles: several words count as the exact phrase when it has a page of posts, otherwise every word in any order; words match like search_outliers."
         },
         {
           "name": "platforms",
@@ -758,7 +797,7 @@
       "key": "track_profile",
       "title": "Monitor a Profile",
       "summary": "Keep a TikTok, Instagram or YouTube profile fresh on a schedule (daily, every 3 days or weekly) and pull its new posts.",
-      "description": "Starts monitoring a profile so it is automatically re-crawled at a cadence you choose (daily, every_3_days or weekly), keeping its posts and stats fresh without you polling crawl_profile. Identify the profile by profileId, platform+handle, or a public profile/post URL. Managing monitoring is free; each scheduled refresh crawl costs credits (10 per refresh) and monitoring pauses itself if your balance runs out, then resumes when you top up. The profile must already be in the database; crawl_profile it first if it is not. The first refresh runs within minutes, or at refreshAtUtc (\"HH:MM\" UTC) when you pass it; after that each refresh is due exactly one interval after the previous scheduled time (nextCrawlDueAt in the answer and in list_tracked_profiles). Calling again on an already-monitored profile updates the cadence and keeps the refresh time, unless you pass refreshAtUtc to move it. Pull the new posts with get_tracked_updates.",
+      "description": "Starts monitoring a profile so it is automatically re-crawled at a cadence you choose (daily, every_3_days or weekly), keeping its posts and stats fresh without you polling crawl_profile. Identify the profile by profileId, platform+handle, or a public profile/post URL. Managing monitoring is free; each scheduled refresh crawl costs credits (10 per refresh) and monitoring pauses itself if your balance runs out, then resumes when you top up. Refreshes that cannot work are paused without a charge: a deleted or private account, or one the platform twice answers does not exist or has no posts (list_tracked_profiles shows why). The profile must already be in the database; crawl_profile it first if it is not. The first refresh runs within minutes, or at refreshAtUtc (\"HH:MM\" UTC) when you pass it; after that each refresh is due exactly one interval after the previous scheduled time (nextCrawlDueAt in the answer and in list_tracked_profiles). Calling again on an already-monitored profile updates the cadence and keeps the refresh time, unless you pass refreshAtUtc to move it. Pull the new posts with get_tracked_updates.",
       "method": "POST",
       "path": "/api/v1/tracking",
       "cost": 0,
@@ -844,7 +883,7 @@
       "key": "list_tracked_profiles",
       "title": "List Monitored Profiles",
       "summary": "See every profile you are monitoring, its cadence, next refresh time and whether it is paused. Free.",
-      "description": "Returns every profile you are currently monitoring, with its handle, platform, follower count, refresh cadence, next scheduled crawl time (nextCrawlDueAt), when its posts were last crawled (lastRefreshedAt), your get_tracked_updates cursor (lastCheckedAt: it moves when you call get_tracked_updates, not when a refresh runs), and any paused reason (e.g. paused for insufficient credits). Free to call. Use it to audit what is being refreshed and what it is costing, or to grab a profileId for untrack_profile.",
+      "description": "Returns every profile you are currently monitoring, with its handle, platform, follower count, refresh cadence, next scheduled crawl time (nextCrawlDueAt), when its posts were last crawled (lastRefreshedAt), your get_tracked_updates cursor (lastCheckedAt: it moves when you call get_tracked_updates, not when a refresh runs), and any paused reason with a plain explanation (pausedReason, pausedMessage: insufficient_credits, profile_unavailable, profile_private or refresh_failing) plus how many refreshes failed since the last success and the last error (failedRefreshes, lastFailedAt, lastError). Free to call. Use it to audit what is being refreshed and what it is costing, or to grab a profileId for untrack_profile.",
       "method": "GET",
       "path": "/api/v1/tracking",
       "cost": 0,
