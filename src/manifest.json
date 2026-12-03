@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T08:41:34.700Z",
+  "generatedAt": "2026-12-03T06:45:51.324Z",
   "apiBase": "https://viraloutliers.com",
   "envVar": "VIRAL_OUTLIERS_API_KEY",
   "commands": [
@@ -1420,8 +1420,8 @@
       "name": "find-related-social-media-profiles",
       "key": "find_related_social_media_profiles",
       "title": "Find Related Social Media Profiles",
-      "summary": "Discover creators nobody has indexed yet: seed with a handle, hashtag or search phrase, get back screened, relevance-ranked accounts with reach stats.",
-      "description": "Discover new creators on TikTok, Instagram or YouTube from one seed: a creator handle (walks who they follow on TikTok, who they collaborate with, tag or mention on Instagram), a hashtag, or a search phrase. Every account surfaced is screened live with one provider call (recent posts: how many reached 5k+ views, posting activity, newest post) and judged for topic relevance from its bio and captions, then returned ranked with recommended = qualified and on-topic. Accounts already in the database come back flagged known with their profileId. Nothing is crawled or added automatically: call crawl_profile for the ones you want. Priced up to 25 credits per call: 5 base plus 1 per account actually screened, the rest refunded (nothing found = fully refunded). Pass topic to say what related means for your use case. Not for looking up a known creator (use search_profiles).",
+      "summary": "Discover creators nobody has indexed yet: seed with a handle, hashtag, search phrase or a plain description, get back screened, relevance-ranked accounts with reach stats.",
+      "description": "Discover new creators on TikTok, Instagram or YouTube from one seed: a creator handle (walks who they follow on TikTok, who they collaborate with, tag or mention on Instagram), a hashtag, a search phrase, or a description of the creators you want in your own words (turned into a search phrase for you, and used as the topic). Every account surfaced is screened live with one provider call (recent posts: how many reached 5k+ views, posting activity, newest post) and judged for topic relevance from its bio and captions, then returned ranked with recommended = qualified and on-topic. Accounts already in the database come back flagged known with their profileId. Nothing is crawled or added automatically: call crawl_profile for the ones you want. Priced up to 25 credits per call: 5 base plus 1 per account actually screened, the rest refunded (nothing found = fully refunded; the 5 base is refunded too when the topic check gives no answer, which the response flags as relevanceChecked false). Pass topic to say what related means for your use case. Not for looking up a known creator (use search_profiles).",
       "method": "POST",
       "path": "/api/v1/profiles/related",
       "cost": 25,
@@ -1443,7 +1443,7 @@
           "type": "string",
           "inPath": false,
           "required": false,
-          "description": "Seed creator. TikTok: the accounts they follow. Instagram: collaborators, tagged accounts and mentions in their recent posts. Not available on YouTube. Exactly one of handle, query, hashtag."
+          "description": "Seed creator. TikTok: the accounts they follow. Instagram: collaborators, tagged accounts and mentions in their recent posts. Not available on YouTube. Exactly one of handle, query, hashtag, description."
         },
         {
           "name": "query",
@@ -1462,12 +1462,20 @@
           "description": "Hashtag without the #; creators posting under it become candidates."
         },
         {
+          "name": "description",
+          "flag": "description",
+          "type": "string",
+          "inPath": false,
+          "required": false,
+          "description": "The creators you want, in your own words (e.g. \"people who keep fish tanks at home\", up to 500 characters). A small AI step turns it into the phrase people type into the search box of the platform, which then runs as a query seed; the response shows that phrase as seed.value with derivedFrom \"description\". The description is also the topic unless you pass one. Same price as any other seed."
+        },
+        {
           "name": "topic",
           "flag": "topic",
           "type": "string",
           "inPath": false,
           "required": false,
-          "description": "What \"related\" means for the relevance judge (e.g. \"home workouts for women\"). Defaults to the seed itself."
+          "description": "What \"related\" means for the relevance judge (e.g. \"home workouts for women\"). Defaults to the seed itself, or to the description."
         },
         {
           "name": "limit",
