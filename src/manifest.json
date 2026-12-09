@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T06:45:51.324Z",
+  "generatedAt": "2026-12-09T09:58:49.186Z",
   "apiBase": "https://viraloutliers.com",
   "envVar": "VIRAL_OUTLIERS_API_KEY",
   "commands": [
@@ -24,7 +24,7 @@
           "type": "string",
           "inPath": false,
           "required": false,
-          "description": "Keyword search over captions/titles/handles. Several words: posts with the exact phrase come first, then posts with every word in any order (or written together as a hashtag) but not the phrase, each part in the chosen sort; on such a search every post says which in matchTier (\"phrase\" or \"words\"). Words match from their start, words of 3 letters or fewer as whole words."
+          "description": "Keyword search over captions/titles/handles. Several words: posts with the exact phrase come first, then posts with every word in any order (or written together as a hashtag) but not the phrase, each part in the chosen sort; on such a search every post says which in matchTier (\"phrase\" or \"words\"). Words match from their start, words of 3 letters or fewer as whole words. A keyword list at the end of a caption (\"SEO keywords:\", \"Keywords:\", \"Tags:\") does not count, hashtags do."
         },
         {
           "name": "platforms",
