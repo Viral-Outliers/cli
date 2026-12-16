@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T04:49:03.748Z",
+  "generatedAt": "2026-12-16T13:15:50.590Z",
   "apiBase": "https://viraloutliers.com",
   "envVar": "VIRAL_OUTLIERS_API_KEY",
   "commands": [
@@ -1413,6 +1413,186 @@
           "inPath": false,
           "required": true,
           "description": "Alert id to end (query ?alertId= or JSON body)."
+        }
+      ]
+    },
+    {
+      "name": "create-trend-alert",
+      "key": "create_trend_alert",
+      "title": "Email Me New Viral Posts for a Search",
+      "summary": "Save a search (keywords, niche, watchlist, filters) and get an email with its new viral posts and new creators every week up to once a year. Free to set up; 5 credits per email sent.",
+      "description": "Creates a Viral Trend Alert: a saved search_outliers search that we run for you on a schedule and email to your account address. Pass the same filters as search_outliers (query, platforms, handle, watchlistId, categoryId, contentTypes and the min/max outlier score, views, followers and engagement rate) plus frequencyDays: 7, 14, 30, 90, 180 or 365 (default 7). The frequency is also the window: a weekly alert searches the posts of the past week, ranked by their one-week outlier score, so each email covers the time since the last one. Each email lists up to 8 posts per alert that were not in the previous email, plus up to 5 creators we started tracking in that period who are not on any of your watchlists. No new posts means no email. Setting up, listing and deleting is free; each email that goes out costs 5 credits, once per email however many alerts it bundles (alerts made on the website are part of the plan). Limits: the number of active alerts of your plan (Basic 3, Pro 10, Agency 50), and at least 3 for an API account without a plan. Every email has an Edit link to the alert on the website and a stop link that needs no login.",
+      "method": "POST",
+      "path": "/api/v1/trend-alerts",
+      "cost": 0,
+      "isAsync": false,
+      "requiresAuth": true,
+      "readOnly": false,
+      "params": [
+        {
+          "name": "name",
+          "flag": "name",
+          "type": "string",
+          "inPath": false,
+          "required": false,
+          "description": "A name for the alert, shown in the email (at most 80 characters). Default: the query, handle or \"Viral posts\"."
+        },
+        {
+          "name": "frequencyDays",
+          "flag": "frequency-days",
+          "type": "number",
+          "inPath": false,
+          "required": false,
+          "description": "How often it emails and how far back each email looks: 7, 14, 30, 90, 180 or 365 (default 7)."
+        },
+        {
+          "name": "query",
+          "flag": "query",
+          "type": "string",
+          "inPath": false,
+          "required": false,
+          "description": "Keyword search over captions, titles and handles, as in search_outliers (at most 200 characters)."
+        },
+        {
+          "name": "platforms",
+          "flag": "platforms",
+          "type": "string[]",
+          "inPath": false,
+          "required": false,
+          "description": "\"tiktok\" | \"instagram\" | \"youtube\"."
+        },
+        {
+          "name": "handle",
+          "flag": "handle",
+          "type": "string",
+          "inPath": false,
+          "required": false,
+          "description": "Exact creator handle (without @): new viral posts of one account."
+        },
+        {
+          "name": "watchlistId",
+          "flag": "watchlist-id",
+          "type": "string",
+          "inPath": false,
+          "required": false,
+          "description": "Only the creators in one of your watchlists (id from list_watchlists)."
+        },
+        {
+          "name": "categoryId",
+          "flag": "category-id",
+          "type": "string",
+          "inPath": false,
+          "required": false,
+          "description": "Niche filter: a category id from list_categories, covering its sub-niches."
+        },
+        {
+          "name": "contentTypes",
+          "flag": "content-types",
+          "type": "string[]",
+          "inPath": false,
+          "required": false,
+          "description": "Content types to include, as in search_outliers (Video, Photo, Image, Carousel, Short, Live)."
+        },
+        {
+          "name": "minOutlierScore",
+          "flag": "min-outlier-score",
+          "type": "number",
+          "inPath": false,
+          "required": false,
+          "description": "Only posts beating their account baseline by at least this factor."
+        },
+        {
+          "name": "maxOutlierScore",
+          "flag": "max-outlier-score",
+          "type": "number",
+          "inPath": false,
+          "required": false,
+          "description": "Upper bound on outlier score."
+        },
+        {
+          "name": "minViews",
+          "flag": "min-views",
+          "type": "number",
+          "inPath": false,
+          "required": false,
+          "description": "Minimum view count, e.g. 10000."
+        },
+        {
+          "name": "maxViews",
+          "flag": "max-views",
+          "type": "number",
+          "inPath": false,
+          "required": false,
+          "description": "Maximum view count."
+        },
+        {
+          "name": "minFollowers",
+          "flag": "min-followers",
+          "type": "number",
+          "inPath": false,
+          "required": false,
+          "description": "Floor on account size."
+        },
+        {
+          "name": "maxFollowers",
+          "flag": "max-followers",
+          "type": "number",
+          "inPath": false,
+          "required": false,
+          "description": "Cap on account size: small accounts with big posts."
+        },
+        {
+          "name": "minEngagementRate",
+          "flag": "min-engagement-rate",
+          "type": "number",
+          "inPath": false,
+          "required": false,
+          "description": "Minimum engagement rate as a fraction of views (0.04 = 4%)."
+        },
+        {
+          "name": "maxEngagementRate",
+          "flag": "max-engagement-rate",
+          "type": "number",
+          "inPath": false,
+          "required": false,
+          "description": "Maximum engagement rate, same scale."
+        }
+      ]
+    },
+    {
+      "name": "list-trend-alerts",
+      "key": "list_trend_alerts",
+      "title": "List Viral Trend Alerts",
+      "summary": "See your saved-search alerts: the search, how often, the next and last email, and how many your plan allows. Free.",
+      "description": "Returns your Viral Trend Alerts (newest first, up to 200), made on the website or through the API: id, name, the saved search and the same search in words (chips), frequencyDays, active, pausedReason (paused on the website, stopped_from_email, insufficient_credits), source, nextSendAt, lastSentAt and how many posts and new creators the last email held. Also returns used (active alerts) and limit (what your plan allows through the API). Free to call.",
+      "method": "GET",
+      "path": "/api/v1/trend-alerts",
+      "cost": 0,
+      "isAsync": false,
+      "requiresAuth": true,
+      "readOnly": true,
+      "params": []
+    },
+    {
+      "name": "delete-trend-alert",
+      "key": "delete_trend_alert",
+      "title": "Delete a Viral Trend Alert",
+      "summary": "Delete a saved-search alert so it sends no more emails and frees a slot. Free.",
+      "description": "Deletes one Viral Trend Alert by alertId (from list_trend_alerts or create_trend_alert), made on the website or through the API. Free and immediate: no more emails are sent for it and its slot is free at once. Returns not_found when the alert does not exist.",
+      "method": "DELETE",
+      "path": "/api/v1/trend-alerts",
+      "cost": 0,
+      "isAsync": false,
+      "requiresAuth": true,
+      "readOnly": false,
+      "params": [
+        {
+          "name": "alertId",
+          "flag": "alert-id",
+          "type": "string",
+          "inPath": false,
+          "required": true,
+          "description": "Alert id to delete (query ?alertId= or JSON body)."
         }
       ]
     },
