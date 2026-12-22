@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T13:15:50.590Z",
+  "generatedAt": "2026-12-22T09:02:40.775Z",
   "apiBase": "https://viraloutliers.com",
   "envVar": "VIRAL_OUTLIERS_API_KEY",
   "commands": [
@@ -161,6 +161,14 @@
           "inPath": false,
           "required": false,
           "description": "Results per page, 1 to 100 (default 25). Billed per 25 posts returned: 25 costs 1 credit, 100 costs 4. Many MCP clients cut a tool answer at about 40,000 characters; posts with long captions can pass that at 25 per page, so page through smaller pages (10 to 15) there."
+        },
+        {
+          "name": "detail",
+          "flag": "detail",
+          "type": "string",
+          "inPath": false,
+          "required": false,
+          "description": "\"full\" (default) or \"compact\": only the main fields per post and a caption cut to 140 characters, about a third of the text. Same price. Use it for large pages; get_post has the rest of a post."
         }
       ]
     },
@@ -581,7 +589,7 @@
       "key": "download_post_media",
       "title": "Download Post Media",
       "summary": "Get direct media URLs (video or slideshow images) for any public post; fetched on demand when not stored.",
-      "description": "Returns direct media URLs for a post, the video file, or slideshow images with positions. Accepts a public post URL or an internal post id. A post URL we do not have yet (a new post, or a profile nobody crawled) is fetched on its own, no crawl_profile needed. When media or the post is not stored yet it queues an on-demand fetch and returns a jobRef to poll (typically ready within ~90 seconds); call again once complete. Platform CDN URLs can expire, so download promptly. YouTube currently returns the thumbnail image. You are responsible for using downloaded media in line with the platforms' terms and applicable law.",
+      "description": "Returns direct media URLs for a post, the video file, or slideshow images with positions. Accepts a public post URL or an internal post id. A post URL we do not have yet (a new post, or a profile nobody crawled) is fetched on its own, no crawl_profile needed. When media or the post is not stored yet it queues an on-demand fetch and returns a jobRef to poll (typically ready within ~90 seconds); call again once complete. A fetch is charged once: calling again to collect it is free for 24 hours. For several posts pass postIds and/or urls (up to 25): each post is charged as one call, and you send the same list again to collect the ones still being fetched. Platform CDN URLs can expire, so download promptly. YouTube currently returns the thumbnail image. You are responsible for using downloaded media in line with the platforms' terms and applicable law.",
       "method": "POST",
       "path": "/api/v1/posts/media",
       "cost": 3,
@@ -604,6 +612,22 @@
           "inPath": false,
           "required": false,
           "description": "Internal post id. Provide this or url."
+        },
+        {
+          "name": "postIds",
+          "flag": "post-ids",
+          "type": "string[]",
+          "inPath": false,
+          "required": false,
+          "description": "Several posts in one call: internal post ids. The answer is then a results list, one entry per post."
+        },
+        {
+          "name": "urls",
+          "flag": "urls",
+          "type": "string[]",
+          "inPath": false,
+          "required": false,
+          "description": "Several posts in one call: public post URLs. postIds + urls ≤ 25 per call."
         }
       ]
     },

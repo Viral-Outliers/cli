@@ -89,7 +89,7 @@ function asyncNote(cmd: CliManifestCommand): string | null {
     case 'crawl-profile':
       return `${base} until the crawl finishes and print { submit, job }.`;
     case 'download-post-media':
-      return `${base} until the media fetch completes, then repeat this call to collect the URLs. That collect call is billed again (${formatCost(cmd.cost)}).`;
+      return `${base} until the media fetch completes, then repeat this call to collect the URLs. That collect call is free for 24 hours.`;
     case 'remix-post':
       return `${base} get-remix-result (free) until the remix is populated and print it.`;
     default:

@@ -4,7 +4,7 @@
 //   * Only free endpoints are polled (GET /api/v1/jobs/{ref}, GET /api/v1/remixes/{ref}).
 //   * A billed request is NEVER resubmitted because a job is slow. The one
 //     deliberate re-call is download-post-media after completion (the API's
-//     documented collect step, billed again), and it happens exactly once.
+//     documented collect step, free for 24 hours), and it happens exactly once.
 //   * Transient poll failures (429 / 5xx) keep waiting; other errors stop.
 import type { CliManifestCommand } from './manifest';
 import type { Writer } from './output';
@@ -154,7 +154,7 @@ export async function waitForCommand(
       return { type: 'json', value: { submit, job }, exitCode: completed ? 0 : 1 };
     case 'download-post-media': {
       if (!completed) return { type: 'json', value: job, exitCode: 1 };
-      // The documented collect step: the same call again, billed again (3 credits).
+      // The documented collect step: the same call again, free for 24 hours.
       const collected = await deps.send(firstPlan);
       return { type: 'response', response: collected };
     }

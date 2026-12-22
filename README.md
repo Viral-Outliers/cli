@@ -56,7 +56,7 @@ viral-outliers remix-post --url https://www.tiktok.com/@creator/video/123 \
 
 ## `--wait`
 
-Asynchronous commands (`request-transcript`, `request-visual-analysis`, `crawl-profile`, `download-post-media`, `remix-post`) return a job reference. Add `--wait` to have the CLI poll the free status endpoint (`--poll-interval`, default 10 s; `--timeout`, default 900 s) and print the finished result: the post with its transcript or analysis (one `get-post` call, 1 credit), the crawl outcome, the media URLs (the documented collect call, billed again), or the finished remix. The CLI never resubmits a billed request because a job is slow.
+Asynchronous commands (`request-transcript`, `request-visual-analysis`, `crawl-profile`, `download-post-media`, `remix-post`) return a job reference. Add `--wait` to have the CLI poll the free status endpoint (`--poll-interval`, default 10 s; `--timeout`, default 900 s) and print the finished result: the post with its transcript or analysis (one `get-post` call, 1 credit), the crawl outcome, the media URLs (the documented collect call, free for 24 hours), or the finished remix. The CLI never resubmits a billed request because a job is slow.
 
 ## Exit codes
 

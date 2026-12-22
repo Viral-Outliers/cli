@@ -218,7 +218,7 @@ describe('meta commands and dispatch', () => {
 
     const flag = makeDeps(fetch);
     expect(await run(['download-post-media', '--help'], flag)).toBe(0);
-    expect(flag.stdoutText()).toContain('billed again (3 credits ($0.03))');
+    expect(flag.stdoutText().replace(/\s+/g, ' ')).toContain('That collect call is free for 24 hours');
   });
 
   it('unknown commands and unknown help targets are usage errors', async () => {
