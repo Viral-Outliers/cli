@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T09:02:40.775Z",
+  "generatedAt": "2026-12-27T10:14:05.931Z",
   "apiBase": "https://viraloutliers.com",
   "envVar": "VIRAL_OUTLIERS_API_KEY",
   "commands": [
@@ -9,7 +9,7 @@
       "key": "search_outliers",
       "title": "Search Viral Outlier Posts",
       "summary": "Find statistically overperforming (\"outlier\") social media posts across TikTok, Instagram and YouTube with rich filters.",
-      "description": "Search a continuously-crawled database of social media posts ranked by outlier score: how strongly a post overperforms the account's own baseline. Filter by platform, keyword, exact creator handle, content type, an outlier-score band (min/max), a view band (min/max), a follower band (min/max), an engagement-rate band (min/max) and time window; sort by outlier score, views, likes, engagement or recency. Returns post metadata, stats, the time those stats were last updated (stats_updated_at) and thumbnails. Use this to find proven viral formats in any niche before creating content. Results may include deleted posts (deleted_at set) and posts from deactivated profiles (profile is_active=false), these are kept for their thumbnails and format ideas, with stats frozen at deletion; filter on deleted_at / is_active if you only want live content.",
+      "description": "Search a continuously-crawled database of social media posts ranked by outlier score: how strongly a post overperforms the account's own baseline. Filter by platform, keyword, exact creator handle, content type, an outlier-score band (min/max), a view band (min/max), a follower band (min/max), an engagement-rate band (min/max) and time window; sort by outlier score, views, likes, engagement or recency. Returns post metadata, stats, the time those stats were last updated (stats_updated_at), thumbnails, and for strong slideshows and photos the hook text on the cover (cover_text) and its style (cover_style); null there means the cover was not read yet. Use this to find proven viral formats in any niche before creating content. Results may include deleted posts (deleted_at set) and posts from deactivated profiles (profile is_active=false), these are kept for their thumbnails and format ideas, with stats frozen at deletion; filter on deleted_at / is_active if you only want live content.",
       "method": "POST",
       "path": "/api/v1/search/content",
       "cost": 1,
@@ -64,7 +64,15 @@
           "type": "string[]",
           "inPath": false,
           "required": false,
-          "description": "Content types to include, case-insensitive. TikTok: Video, Photo (slideshow). Instagram: Video (reel), Image, Carousel. YouTube: Video, Short, Live."
+          "description": "Content types to include, case-insensitive. TikTok: Video, Photo (slideshow). Instagram: Video (reel), Image, Carousel. YouTube: Video, Short, Live. \"slideshow\" means Photo and Carousel together, \"reel\" means Video. A search with only unknown words is refused at no charge."
+        },
+        {
+          "name": "coverStyles",
+          "flag": "cover-styles",
+          "type": "string[]",
+          "inPath": false,
+          "required": false,
+          "description": "How the cover is made: \"photo\", \"infographic\", \"illustration\", \"screenshot\", \"collage\", \"text\", \"other\". \"photo\" = a real photo with or without text on it, \"infographic\" = a designed graphic with drawings, charts, lists or text cards, \"text\" = only words on a plain background. Only posts whose cover was read can match (slideshows, carousels and images with an outlier score of 3 or more), so this filter leaves out nearly all videos."
         },
         {
           "name": "minOutlierScore",
@@ -168,7 +176,7 @@
           "type": "string",
           "inPath": false,
           "required": false,
-          "description": "\"full\" (default) or \"compact\": only the main fields per post and a caption cut to 140 characters, about a third of the text. Same price. Use it for large pages; get_post has the rest of a post."
+          "description": "\"full\" (default) or \"compact\": only the main fields per post, the cover image link, the hook text and a caption cut to 140 characters, about 700 characters per post instead of 1,250 to 1,750. Same price. Use it for large pages; get_post has the rest of a post."
         }
       ]
     },
@@ -1515,7 +1523,7 @@
           "type": "string[]",
           "inPath": false,
           "required": false,
-          "description": "Content types to include, as in search_outliers (Video, Photo, Image, Carousel, Short, Live)."
+          "description": "Content types to include, case-insensitive. TikTok: Video, Photo (slideshow). Instagram: Video (reel), Image, Carousel. YouTube: Video, Short, Live. \"slideshow\" means Photo and Carousel together, \"reel\" means Video. A search with only unknown words is refused at no charge."
         },
         {
           "name": "minOutlierScore",
