@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T10:14:05.931Z",
+  "generatedAt": "2026-12-28T06:25:14.340Z",
   "apiBase": "https://viraloutliers.com",
   "envVar": "VIRAL_OUTLIERS_API_KEY",
   "commands": [
@@ -9,7 +9,7 @@
       "key": "search_outliers",
       "title": "Search Viral Outlier Posts",
       "summary": "Find statistically overperforming (\"outlier\") social media posts across TikTok, Instagram and YouTube with rich filters.",
-      "description": "Search a continuously-crawled database of social media posts ranked by outlier score: how strongly a post overperforms the account's own baseline. Filter by platform, keyword, exact creator handle, content type, an outlier-score band (min/max), a view band (min/max), a follower band (min/max), an engagement-rate band (min/max) and time window; sort by outlier score, views, likes, engagement or recency. Returns post metadata, stats, the time those stats were last updated (stats_updated_at), thumbnails, and for strong slideshows and photos the hook text on the cover (cover_text) and its style (cover_style); null there means the cover was not read yet. Use this to find proven viral formats in any niche before creating content. Results may include deleted posts (deleted_at set) and posts from deactivated profiles (profile is_active=false), these are kept for their thumbnails and format ideas, with stats frozen at deletion; filter on deleted_at / is_active if you only want live content.",
+      "description": "Search a continuously-crawled database of social media posts ranked by outlier score: how strongly a post overperforms the account's own baseline. Filter by platform, keyword, language, exact creator handle, content type, an outlier-score band (min/max), a view band (min/max), a follower band (min/max), an engagement-rate band (min/max) and time window; sort by outlier score, views, likes, engagement or recency. Returns post metadata, stats, the time those stats were last updated (stats_updated_at), thumbnails, and for strong slideshows and photos the hook text on the cover (cover_text) and its style (cover_style); null there means the cover was not read yet. Use this to find proven viral formats in any niche before creating content. Results may include deleted posts (deleted_at set) and posts from deactivated profiles (profile is_active=false), these are kept for their thumbnails and format ideas, with stats frozen at deletion; filter on deleted_at / is_active if you only want live content.",
       "method": "POST",
       "path": "/api/v1/search/content",
       "cost": 1,
@@ -57,6 +57,14 @@
           "inPath": false,
           "required": false,
           "description": "Niche filter: a category id from list_categories. Covers the whole subtree (a Level 2 niche includes its sub-niches). Ignored when handle or watchlistId is set."
+        },
+        {
+          "name": "language",
+          "flag": "language",
+          "type": "string",
+          "inPath": false,
+          "required": false,
+          "description": "Only posts of creators whose main language is this: one two-letter code, e.g. \"es\" (Spanish), \"de\" (German) or \"pt\" (Portuguese). Leave it out for every language. It is the main language of the creator, not of each single post; \"en\" includes creators whose language we could not tell. Most creators we track are English, so other languages give fewer results. Ignored when handle or watchlistId is set."
         },
         {
           "name": "contentTypes",
@@ -185,7 +193,7 @@
       "key": "search_profiles",
       "title": "Search Social Media Profiles",
       "summary": "Find tracked creator profiles by name/handle across platforms, with follower and performance stats.",
-      "description": "Search tracked social media profiles by handle or name, filtered by platform. Returns profile metadata, follower counts and average performance stats. Use it to resolve a handle to a profile id before fetching stats or posts, or to discover creators in the database. Results may include deactivated profiles (is_active=false), e.g. an account that was renamed or went private, retained with frozen stats; filter on is_active if you only want live accounts. Note a creator who changed handles can appear as two rows (old deactivated + new active).",
+      "description": "Search tracked social media profiles by handle or name, filtered by platform, niche and language. Returns profile metadata, main language, follower counts and average performance stats. Use it to resolve a handle to a profile id before fetching stats or posts, or to discover creators in the database. Results may include deactivated profiles (is_active=false), e.g. an account that was renamed or went private, retained with frozen stats; filter on is_active if you only want live accounts. Note a creator who changed handles can appear as two rows (old deactivated + new active).",
       "method": "POST",
       "path": "/api/v1/search/profiles",
       "cost": 1,
@@ -217,6 +225,14 @@
           "inPath": false,
           "required": false,
           "description": "Niche filter: a category id from list_categories (covers its subtree). Without a query this returns the niche's top profiles by followers."
+        },
+        {
+          "name": "language",
+          "flag": "language",
+          "type": "string",
+          "inPath": false,
+          "required": false,
+          "description": "Only creators whose main language is this: one two-letter code, e.g. \"es\" (Spanish), \"de\" (German) or \"pt\" (Portuguese). Leave it out for every language. It is the main language of the creator, not of each single post; \"en\" includes creators whose language we could not tell. Most creators we track are English, so other languages give fewer results. An exact handle or a profile link finds its creator whatever they speak."
         },
         {
           "name": "page",
@@ -519,7 +535,7 @@
       "key": "niche_trends",
       "title": "What's Trending in a Niche",
       "summary": "The posts spiking in a niche right now, plus which formats and creators are driving it.",
-      "description": "Returns the top overperforming posts in a niche over a recent window (default one week), plus a breakdown of which content types are driving the trend and which creators are represented. Filter by keyword and platform. Great as the first call in a content-research loop: see what's hot, then deep-dive or remix the winners.",
+      "description": "Returns the top overperforming posts in a niche over a recent window (default one week), plus a breakdown of which content types are driving the trend and which creators are represented. Filter by keyword, platform, niche and language. Great as the first call in a content-research loop: see what's hot, then deep-dive or remix the winners.",
       "method": "POST",
       "path": "/api/v1/trends",
       "cost": 2,
@@ -550,6 +566,14 @@
           "inPath": false,
           "required": false,
           "description": "Niche filter: a category id from list_categories (covers its subtree). More precise than a keyword: it scopes to the creators categorized in that niche."
+        },
+        {
+          "name": "language",
+          "flag": "language",
+          "type": "string",
+          "inPath": false,
+          "required": false,
+          "description": "Only posts of creators whose main language is this: one two-letter code, e.g. \"es\" (Spanish), \"de\" (German) or \"pt\" (Portuguese). Leave it out for every language. It is the main language of the creator, not of each single post; \"en\" includes creators whose language we could not tell. Most creators we track are English, so other languages give fewer results."
         },
         {
           "name": "timeFrame",
@@ -1453,7 +1477,7 @@
       "key": "create_trend_alert",
       "title": "Email Me New Viral Posts for a Search",
       "summary": "Save a search (keywords, niche, watchlist, filters) and get an email with its new viral posts and new creators every week up to once a year. Free to set up; 5 credits per email sent.",
-      "description": "Creates a Viral Trend Alert: a saved search_outliers search that we run for you on a schedule and email to your account address. Pass the same filters as search_outliers (query, platforms, handle, watchlistId, categoryId, contentTypes and the min/max outlier score, views, followers and engagement rate) plus frequencyDays: 7, 14, 30, 90, 180 or 365 (default 7). The frequency is also the window: a weekly alert searches the posts of the past week, ranked by their one-week outlier score, so each email covers the time since the last one. Each email lists up to 8 posts per alert that were not in the previous email, plus up to 5 creators we started tracking in that period who are not on any of your watchlists. No new posts means no email. Setting up, listing and deleting is free; each email that goes out costs 5 credits, once per email however many alerts it bundles (alerts made on the website are part of the plan). Limits: the number of active alerts of your plan (Basic 3, Pro 10, Agency 50), and at least 3 for an API account without a plan. Every email has an Edit link to the alert on the website and a stop link that needs no login.",
+      "description": "Creates a Viral Trend Alert: a saved search_outliers search that we run for you on a schedule and email to your account address. Pass the same filters as search_outliers (query, platforms, language, handle, watchlistId, categoryId, contentTypes and the min/max outlier score, views, followers and engagement rate) plus frequencyDays: 7, 14, 30, 90, 180 or 365 (default 7). The frequency is also the window: a weekly alert searches the posts of the past week, ranked by their one-week outlier score, so each email covers the time since the last one. Each email lists up to 8 posts per alert that were not in the previous email, plus up to 5 creators we started tracking in that period who are not on any of your watchlists. No new posts means no email. Setting up, listing and deleting is free; each email that goes out costs 5 credits, once per email however many alerts it bundles (alerts made on the website are part of the plan). Limits: the number of active alerts of your plan (Basic 3, Pro 10, Agency 50), and at least 3 for an API account without a plan. Every email has an Edit link to the alert on the website and a stop link that needs no login.",
       "method": "POST",
       "path": "/api/v1/trend-alerts",
       "cost": 0,
@@ -1516,6 +1540,14 @@
           "inPath": false,
           "required": false,
           "description": "Niche filter: a category id from list_categories, covering its sub-niches."
+        },
+        {
+          "name": "language",
+          "flag": "language",
+          "type": "string",
+          "inPath": false,
+          "required": false,
+          "description": "Only posts of creators whose main language is this: one two-letter code, e.g. \"es\" (Spanish), \"de\" (German) or \"pt\" (Portuguese). Leave it out for every language. It is the main language of the creator, not of each single post; \"en\" includes creators whose language we could not tell. Most creators we track are English, so other languages give fewer results. Ignored when handle or watchlistId is set."
         },
         {
           "name": "contentTypes",
